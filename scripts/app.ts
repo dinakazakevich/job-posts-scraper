@@ -10,16 +10,39 @@ const pgPassword = process.env.PG_PASSWORD;
 const pgUser = process.env.PG_USER;
 
 const positionTitles: string[] = [
-  '"QA Engineer"',
-  '"Quality Engineer"',
-  '"Automation Engineer"',
+  '"PR"',
+  '"Communications"',
+  '"Public Relations"',
+  '"Marketing Communications"',
+  '"Influencer Marketing"',
+  '"Creator Partnerships"',
+  '"Digital Communications"',
+  '"Content and Social Media"',
+  '"Social Media and Communications"',
+  '"Campaign"',
+  '"Brand Communications"',
+  '"External Communications"',
 ];
 
 const positionTitlesQuery: string = '(' + positionTitles.join(' OR ') + ')';
 
-const toolsMentioned: string[] = ['"Playwright"', '"Cypress"', '"XCUITest'];
+// const toolsMentioned: string[] = ['"Playwright"', '"Cypress"', '"XCUITest"'];
 
-const toolsMentionedQuery: string = '(' + toolsMentioned.join(' OR ') + ')';
+// const toolsMentionedQuery: string = '(' + toolsMentioned.join(' OR ') + ')';
+
+// Keywords that indicate remote work availability
+const remoteKeywords: string[] = [
+  '"remote"',
+  '"work from home"',
+  '"distributed"',
+  '"globally distributed"',
+  '"remote-first"',
+  '"remote-friendly"',
+  '"anywhere"',
+  '"fully remote"',
+];
+
+const remoteKeywordsQuery: string = '(' + remoteKeywords.join(' OR ') + ')';
 
 const includeSites: string[] = [
   'jobs.lever.co',
@@ -40,17 +63,34 @@ const includeSites: string[] = [
 const includeSitesQuery: string =
   '(' + includeSites.map((site) => `site:${site}`).join(' OR ') + ')';
 
+const excludeTerms: string[] = [
+  'On-site', 
+  'Hybrid',
+  'Georgia', 
+  'Tbilisi', 
+  'Serbia', 
+  'Armenia', 
+  'Yerevan', 
+  'India', 
+  'Philippines', 
+  'Bengaluru', 
+  'Hyderabad', 
+];
+const excludeQuery: string = excludeTerms.map((term) => `-"${term}"`).join(' ');
+
 const finalQuery = [
-  positionTitlesQuery,
-  toolsMentionedQuery,
   includeSitesQuery,
+  positionTitlesQuery,
+  // toolsMentionedQuery,
+  remoteKeywordsQuery,
+  excludeQuery,
 ].join(' ');
 
 console.log('finalQuery:', finalQuery);
 
 // Pagination loop
 const numPerPage = 10; // Google typically returns 10 results per page
-const totalPages = 20; // Fetch first 5 pages
+const totalPages = 5; // Fetch first 5 pages
 const allResults: any[] = [];
 
 for (let i = 0; i < totalPages; i++) {
@@ -58,11 +98,13 @@ for (let i = 0; i < totalPages; i++) {
     engine: 'google',
     q: finalQuery,
     as_qdr: 'd30',
-    as_eq:
-      'Georgia, Tbilisi, Serbia, Armenia, Yerevan, India, Philippines, Bengaluru, Hyderabad, On-site, Hybrid, PHP, Java, Python',
+    // as_eq:
+    //   'Georgia, Tbilisi, Serbia, Armenia, Yerevan, India, Philippines, Bengaluru, Hyderabad, On-site, Hybrid, PHP, Java, Python',
     api_key: apiKey,
     start: i * numPerPage, // 0 for first page, 10 for second, 20 for third
   };
+
+
 
   // Fetch results for this page
   const response = await getJson(params);

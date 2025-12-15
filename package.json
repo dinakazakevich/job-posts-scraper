@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "tsc": "tsc",
     "start": "node scripts/app.ts",
     "dev": "concurrently \"npm run dev --prefix backend\" \"npm start --prefix frontend\"",
@@ -16,6 +15,7 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@types/node": "^24.7.2",
     "@types/pg": "^8.15.5",
     "concurrently": "^9.0.0",
