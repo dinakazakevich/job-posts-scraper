@@ -20,6 +20,17 @@ PostgreSQL database, and I'm currently still working out the React frontend.
 
 > LIMITATIONS: Using custom inputs for search query and exclude query is not yet supported yet. 
 
+## Project Structure
+```
+ .
+ ├── backend/          # Express.js backend
+ ├── database/         # PostgreSQL setup scripts
+ ├── frontend/         # React frontend setup with a React template app
+ ├── scripts/          # Job scraping scripts
+ ├── tests/            # Playwright tests // TODO(dina): to be added 
+ └── utils/            # Utility functions
+```
+
 ## Set up a local database instance using a script
 
 1. Make `database/setup_db.sh` executable: Open your terminal, navigate to the project root (job-posts-scraper), and run:
