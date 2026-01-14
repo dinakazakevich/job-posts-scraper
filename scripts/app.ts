@@ -44,6 +44,17 @@ const remoteKeywords: string[] = [
 
 const remoteKeywordsQuery: string = '(' + remoteKeywords.join(' OR ') + ')';
 
+const remoteOptions: string[] = [
+  '"fully remote"',
+  '"remote-first"',
+  '"worldwide"',
+  '"any location"',
+  '"anywhere in the world"',
+  '"distributed team"'
+]
+
+const remoteOptionQuery: string = '(' + remoteOptions.join(' OR ') + ')';
+
 const includeSites: string[] = [
   'jobs.lever.co',
   'recruitee.com',
@@ -58,6 +69,8 @@ const includeSites: string[] = [
   'trakstar.com',
   'breezy.hr',
   'trinethire.com',
+  'icims.com',
+  'smartrecruiters.com'
 ];
 
 const includeSitesQuery: string =
