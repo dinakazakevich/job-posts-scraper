@@ -64,7 +64,7 @@ async function archiveNotFoundJobs(): Promise<void> {
     }
 
   } catch (error: any) {
-    console.error('An error occured during the process')
+    console.error('An error occurred during the process')
   } finally {
     await browser.close();
   }
